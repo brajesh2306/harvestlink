@@ -1,0 +1,1977 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HarvestLink — Fair Price for Farmers. Fresh Price for Businesses.</title>
+  <meta name="description" content="HarvestLink eliminates middlemen between farmers and bulk buyers. Better income for farmers, better pricing for businesses." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       DESIGN TOKENS
+    ============================================================ */
+    :root {
+      --c-bg:         #F7FAF5;
+      --c-bg-2:       #EEF5EB;
+      --c-surface:    #FFFFFF;
+      --c-text:       #0A1F0E;
+      --c-text-2:     #3D5C44;
+      --c-text-3:     #6B8A72;
+      --c-border:     rgba(34,197,94,0.15);
+      --c-green:      #22C55E;
+      --c-green-d:    #16A34A;
+      --c-green-l:    #BBF7D0;
+      --c-hero-bg:    #071A0C;
+      --c-hero-text:  #E8F5E9;
+      --c-accent:     #4ADE80;
+      --c-glass-bg:   rgba(255,255,255,0.65);
+      --c-glass-bd:   rgba(34,197,94,0.18);
+      --shadow-sm:    0 2px 8px rgba(10,42,26,0.06);
+      --shadow-md:    0 8px 32px rgba(10,42,26,0.10);
+      --shadow-lg:    0 24px 64px rgba(10,42,26,0.14);
+      --r:            16px;
+      --r-lg:         24px;
+      --font-display: 'Plus Jakarta Sans', sans-serif;
+      --font-body:    'Inter', sans-serif;
+      --transition:   0.3s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    [data-theme="dark"] {
+      --c-bg:         #071A0C;
+      --c-bg-2:       #0D2814;
+      --c-surface:    #112617;
+      --c-text:       #E8F5E9;
+      --c-text-2:     #A7C5AD;
+      --c-text-3:     #6B8A72;
+      --c-border:     rgba(34,197,94,0.12);
+      --c-glass-bg:   rgba(17,38,23,0.75);
+      --c-glass-bd:   rgba(34,197,94,0.15);
+      --shadow-sm:    0 2px 8px rgba(0,0,0,0.3);
+      --shadow-md:    0 8px 32px rgba(0,0,0,0.4);
+      --shadow-lg:    0 24px 64px rgba(0,0,0,0.5);
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-body);
+      background: var(--c-bg);
+      color: var(--c-text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background var(--transition), color var(--transition);
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+    /* ============================================================
+       LOADING SCREEN
+    ============================================================ */
+    #loader {
+      position: fixed; inset: 0; z-index: 9999;
+      background: var(--c-hero-bg);
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 20px;
+      transition: opacity 0.6s, visibility 0.6s;
+    }
+    #loader.hidden { opacity: 0; visibility: hidden; }
+    .loader-logo {
+      font-family: var(--font-display);
+      font-size: 2rem; font-weight: 800;
+      color: var(--c-accent);
+      letter-spacing: -0.03em;
+    }
+    .loader-bar {
+      width: 200px; height: 3px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 99px; overflow: hidden;
+    }
+    .loader-fill {
+      height: 100%; width: 0;
+      background: linear-gradient(90deg, var(--c-green), var(--c-accent));
+      border-radius: 99px;
+      animation: loadFill 1.4s ease forwards;
+    }
+    @keyframes loadFill { to { width: 100%; } }
+
+    /* ============================================================
+       TYPOGRAPHY SCALE
+    ============================================================ */
+    .display-xl {
+      font-family: var(--font-display); font-weight: 800;
+      font-size: clamp(2.6rem, 6vw, 5rem);
+      line-height: 1.08; letter-spacing: -0.035em;
+    }
+    .display-lg {
+      font-family: var(--font-display); font-weight: 800;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      line-height: 1.1; letter-spacing: -0.03em;
+    }
+    .display-md {
+      font-family: var(--font-display); font-weight: 700;
+      font-size: clamp(1.4rem, 2.5vw, 2rem);
+      line-height: 1.2; letter-spacing: -0.02em;
+    }
+    .body-lg { font-size: clamp(1rem, 1.5vw, 1.125rem); line-height: 1.7; }
+    .body-sm { font-size: 0.9rem; line-height: 1.6; }
+    .label {
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--c-green);
+    }
+
+    /* ============================================================
+       LAYOUT HELPERS
+    ============================================================ */
+    .container {
+      width: 100%; max-width: 1200px;
+      margin: 0 auto; padding: 0 24px;
+    }
+    .section { padding: 96px 0; }
+    .section-sm { padding: 64px 0; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 24px; }
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .items-center { align-items: center; }
+    .justify-center { justify-content: center; }
+    .gap-4 { gap: 16px; }
+    .gap-6 { gap: 24px; }
+    .gap-8 { gap: 32px; }
+    .text-center { text-align: center; }
+    .mb-2 { margin-bottom: 8px; }
+    .mb-4 { margin-bottom: 16px; }
+    .mb-6 { margin-bottom: 24px; }
+    .mb-8 { margin-bottom: 32px; }
+    .mb-12 { margin-bottom: 48px; }
+    .mt-4 { margin-top: 16px; }
+    .mt-8 { margin-top: 32px; }
+
+    /* ============================================================
+       BUTTONS
+    ============================================================ */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 28px; border-radius: 99px;
+      font-family: var(--font-display); font-weight: 600; font-size: 0.95rem;
+      transition: var(--transition); white-space: nowrap;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--c-green), var(--c-green-d));
+      color: #fff; box-shadow: 0 4px 20px rgba(34,197,94,0.35);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(34,197,94,0.5);
+    }
+    .btn-outline {
+      border: 1.5px solid var(--c-border);
+      color: var(--c-text); background: var(--c-glass-bg);
+      backdrop-filter: blur(12px);
+    }
+    .btn-outline:hover {
+      border-color: var(--c-green); color: var(--c-green);
+      transform: translateY(-2px);
+    }
+    .btn-ghost {
+      color: var(--c-hero-text); border: 1.5px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.08); backdrop-filter: blur(8px);
+    }
+    .btn-ghost:hover {
+      background: rgba(255,255,255,0.15);
+      transform: translateY(-2px);
+    }
+    .btn-lg { padding: 16px 36px; font-size: 1rem; }
+
+    /* ============================================================
+       CARDS
+    ============================================================ */
+    .card {
+      background: var(--c-glass-bg);
+      border: 1px solid var(--c-glass-bd);
+      border-radius: var(--r-lg);
+      backdrop-filter: blur(16px);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .card-p { padding: 32px; }
+
+    /* ============================================================
+       NAVBAR
+    ============================================================ */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 16px 0;
+      transition: var(--transition);
+    }
+    #navbar.scrolled {
+      background: var(--c-glass-bg);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--c-glass-bd);
+      box-shadow: var(--shadow-sm);
+      padding: 12px 0;
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: var(--font-display); font-weight: 800; font-size: 1.4rem;
+      letter-spacing: -0.03em; color: var(--c-accent);
+      display: flex; align-items: center; gap: 8px;
+    }
+    #navbar.scrolled .nav-logo { color: var(--c-green-d); }
+    .nav-logo svg { width: 28px; height: 28px; }
+    .nav-links {
+      display: flex; align-items: center; gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.9rem; font-weight: 500; color: rgba(255,255,255,0.8);
+      transition: color var(--transition);
+    }
+    #navbar.scrolled .nav-links a { color: var(--c-text-2); }
+    .nav-links a:hover { color: var(--c-green) !important; }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+
+    .theme-toggle {
+      width: 40px; height: 40px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.8);
+      transition: var(--transition); font-size: 1.1rem;
+    }
+    #navbar.scrolled .theme-toggle {
+      background: var(--c-bg-2); color: var(--c-text);
+    }
+    .theme-toggle:hover { background: var(--c-green); color: #fff; }
+
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      width: 28px; cursor: pointer;
+    }
+    .hamburger span {
+      display: block; height: 2px; border-radius: 2px;
+      background: rgba(255,255,255,0.8); transition: var(--transition);
+    }
+    #navbar.scrolled .hamburger span { background: var(--c-text); }
+
+    .mobile-menu {
+      display: none; position: fixed; top: 70px; left: 0; right: 0;
+      background: var(--c-glass-bg); backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--c-glass-bd);
+      padding: 24px; z-index: 999;
+    }
+    .mobile-menu.open { display: flex; flex-direction: column; gap: 20px; }
+    .mobile-menu a {
+      font-family: var(--font-display); font-weight: 600; font-size: 1.1rem;
+      color: var(--c-text); padding: 8px 0;
+      border-bottom: 1px solid var(--c-border);
+    }
+
+    /* ============================================================
+       HERO SECTION
+    ============================================================ */
+    #hero {
+      min-height: 100vh;
+      background: var(--c-hero-bg);
+      position: relative; overflow: hidden;
+      display: flex; align-items: center;
+      padding: 120px 0 80px;
+    }
+    .hero-bg-orbs {
+      position: absolute; inset: 0; pointer-events: none;
+    }
+    .orb {
+      position: absolute; border-radius: 50%;
+      filter: blur(80px); opacity: 0.3;
+    }
+    .orb-1 {
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, #16A34A, transparent);
+      top: -200px; right: -100px;
+    }
+    .orb-2 {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, #4ADE80, transparent);
+      bottom: -100px; left: -100px;
+    }
+    .orb-3 {
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, #22C55E, transparent);
+      top: 50%; left: 30%; transform: translate(-50%,-50%);
+      opacity: 0.15;
+    }
+    .hero-grid { align-items: center; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.25);
+      padding: 6px 16px; border-radius: 99px; margin-bottom: 28px;
+    }
+    .hero-eyebrow .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--c-accent); animation: pulse 2s infinite;
+    }
+    .hero-eyebrow span {
+      font-size: 0.8rem; font-weight: 600; color: var(--c-accent);
+      letter-spacing: 0.05em;
+    }
+    @keyframes pulse {
+      0%,100% { opacity:1; transform:scale(1); }
+      50% { opacity:0.6; transform:scale(1.3); }
+    }
+    .hero-title { color: var(--c-hero-text); margin-bottom: 24px; }
+    .hero-title .green { color: var(--c-accent); }
+    .hero-subtitle {
+      color: rgba(232,245,233,0.65); max-width: 520px;
+      margin-bottom: 40px; font-size: 1.1rem;
+    }
+    .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 64px; }
+    .hero-stats {
+      display: flex; gap: 40px; flex-wrap: wrap;
+      padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .hero-stat-item {}
+    .hero-stat-num {
+      font-family: var(--font-display); font-size: 2rem; font-weight: 800;
+      color: var(--c-accent); letter-spacing: -0.03em;
+    }
+    .hero-stat-lbl { font-size: 0.8rem; color: rgba(232,245,233,0.5); margin-top: 2px; }
+
+    /* Hero illustration */
+    .hero-visual {
+      position: relative; display: flex; align-items: center; justify-content: center;
+    }
+    .hero-illustration {
+      position: relative; width: 100%; max-width: 520px; margin: 0 auto;
+    }
+    .hero-ill-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px; backdrop-filter: blur(16px);
+      padding: 24px; margin-bottom: 16px;
+      animation: floatUp 6s ease-in-out infinite;
+    }
+    .hero-ill-card:nth-child(2) { animation-delay: 2s; }
+    .hero-ill-card:nth-child(3) { animation-delay: 4s; }
+    @keyframes floatUp {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .ill-card-header {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 16px;
+    }
+    .ill-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+    }
+    .ill-avatar.farmer { background: rgba(34,197,94,0.2); }
+    .ill-avatar.buyer { background: rgba(59,130,246,0.2); }
+    .ill-avatar.hl { background: rgba(74,222,128,0.2); }
+    .ill-name { font-family: var(--font-display); font-weight: 600; color: rgba(255,255,255,0.9); font-size: 0.9rem; }
+    .ill-role { font-size: 0.75rem; color: rgba(255,255,255,0.45); }
+    .ill-price-row { display: flex; align-items: center; justify-content: space-between; }
+    .ill-price {
+      font-family: var(--font-display); font-weight: 800;
+      font-size: 1.5rem; letter-spacing: -0.03em;
+    }
+    .ill-price.red { color: #F87171; }
+    .ill-price.green { color: var(--c-accent); }
+    .ill-price-label { font-size: 0.75rem; color: rgba(255,255,255,0.4); }
+    .ill-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(34,197,94,0.15); border: 1px solid rgba(34,197,94,0.25);
+      border-radius: 99px; padding: 4px 12px;
+      font-size: 0.75rem; color: var(--c-accent); font-weight: 600;
+    }
+    .ill-arrow {
+      text-align: center; color: rgba(255,255,255,0.25);
+      font-size: 1.2rem; margin: 8px 0;
+    }
+
+    /* ============================================================
+       SECTION HEADERS
+    ============================================================ */
+    .section-header { margin-bottom: 64px; }
+    .section-header .label { margin-bottom: 12px; display: block; }
+    .section-header h2 { margin-bottom: 16px; }
+    .section-header p { max-width: 600px; color: var(--c-text-2); }
+    .section-header.centered { text-align: center; }
+    .section-header.centered p { margin: 0 auto; }
+
+    /* ============================================================
+       PROBLEM SECTION
+    ============================================================ */
+    #problem { background: var(--c-bg); }
+    .problem-chain-wrap {
+      display: grid; grid-template-columns: 1fr auto 1fr; gap: 32px; align-items: center;
+    }
+    .chain-box {
+      background: var(--c-glass-bg); border: 1px solid var(--c-glass-bd);
+      border-radius: var(--r-lg); padding: 32px; backdrop-filter: blur(16px);
+    }
+    .chain-title {
+      font-family: var(--font-display); font-weight: 700; font-size: 1rem;
+      text-align: center; margin-bottom: 24px;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .chain-title.problem-t { color: #EF4444; }
+    .chain-title.solution-t { color: var(--c-green); }
+    .chain-node {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 16px; border-radius: 12px;
+      background: var(--c-surface); border: 1px solid var(--c-border);
+      margin-bottom: 8px; transition: var(--transition);
+    }
+    .chain-node:hover { border-color: var(--c-green); }
+    .chain-node-icon { font-size: 1.2rem; }
+    .chain-node-label { font-weight: 600; font-size: 0.9rem; color: var(--c-text); }
+    .chain-node-sub { font-size: 0.75rem; color: var(--c-text-3); }
+    .chain-arrow {
+      text-align: center; color: var(--c-text-3);
+      font-size: 1rem; margin: 2px 0;
+    }
+    .chain-price-end {
+      margin-top: 16px; padding: 12px 16px; border-radius: 12px;
+      text-align: center; font-family: var(--font-display); font-weight: 800;
+    }
+    .chain-price-end.high { background: rgba(239,68,68,0.08); color: #EF4444; font-size: 1.3rem; }
+    .chain-price-end.low  { background: rgba(34,197,94,0.08); color: var(--c-green); font-size: 1.3rem; }
+    .vs-badge {
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .vs-circle {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--c-green), var(--c-green-d));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-weight: 800; font-size: 0.9rem;
+      color: #fff; box-shadow: 0 4px 20px rgba(34,197,94,0.4);
+    }
+    .vs-label { font-size: 0.7rem; color: var(--c-text-3); text-align: center; }
+
+    /* Price impact banner */
+    .price-impact {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 48px;
+    }
+    .price-impact-card {
+      padding: 24px; border-radius: var(--r); text-align: center;
+      border: 1px solid var(--c-border); background: var(--c-surface);
+    }
+    .price-impact-num {
+      font-family: var(--font-display); font-weight: 800; font-size: 2rem;
+      letter-spacing: -0.03em; margin-bottom: 4px;
+    }
+    .price-impact-num.red { color: #EF4444; }
+    .price-impact-num.green { color: var(--c-green); }
+    .price-impact-num.blue { color: #3B82F6; }
+
+    /* ============================================================
+       HOW IT WORKS
+    ============================================================ */
+    #how-it-works { background: var(--c-bg-2); }
+    .process-steps {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 0; position: relative;
+    }
+    .process-step {
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      position: relative;
+    }
+    .process-step::after {
+      content: ''; position: absolute; top: 28px; left: 50%; right: -50%;
+      height: 2px; background: linear-gradient(90deg, var(--c-green), transparent);
+      z-index: 0;
+    }
+    .process-step:last-child::after { display: none; }
+    .step-icon {
+      width: 56px; height: 56px; border-radius: 50%; position: relative; z-index: 1;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; margin-bottom: 16px;
+      background: var(--c-surface); border: 2px solid var(--c-green-l);
+      box-shadow: 0 0 0 4px rgba(34,197,94,0.08);
+      transition: var(--transition);
+    }
+    .process-step:hover .step-icon {
+      background: var(--c-green); border-color: var(--c-green);
+      box-shadow: 0 0 0 8px rgba(34,197,94,0.15);
+    }
+    .step-label {
+      font-size: 0.8rem; font-weight: 600; color: var(--c-text);
+      line-height: 1.3;
+    }
+    .step-num {
+      font-size: 0.7rem; color: var(--c-green); font-weight: 700;
+      margin-bottom: 4px; letter-spacing: 0.05em;
+    }
+
+    /* ============================================================
+       FEATURES SECTION
+    ============================================================ */
+    #features { background: var(--c-bg); }
+    .feature-tabs {
+      display: flex; gap: 8px; background: var(--c-bg-2);
+      padding: 6px; border-radius: 99px; margin-bottom: 48px;
+      width: fit-content;
+    }
+    .feature-tab {
+      padding: 10px 24px; border-radius: 99px;
+      font-family: var(--font-display); font-weight: 600; font-size: 0.9rem;
+      color: var(--c-text-2); transition: var(--transition); cursor: pointer;
+    }
+    .feature-tab.active {
+      background: linear-gradient(135deg, var(--c-green), var(--c-green-d));
+      color: #fff; box-shadow: 0 4px 16px rgba(34,197,94,0.3);
+    }
+    .feature-panel { display: none; }
+    .feature-panel.active { display: block; }
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .feature-card {
+      padding: 28px; border-radius: var(--r-lg);
+      border: 1px solid var(--c-border);
+      background: var(--c-glass-bg); backdrop-filter: blur(12px);
+      transition: var(--transition);
+    }
+    .feature-card:hover {
+      border-color: var(--c-green);
+      transform: translateY(-4px); box-shadow: var(--shadow-md);
+    }
+    .feature-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; margin-bottom: 16px;
+    }
+    .feature-name {
+      font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;
+      margin-bottom: 6px; color: var(--c-text);
+    }
+    .feature-desc { font-size: 0.85rem; color: var(--c-text-2); line-height: 1.6; }
+
+    /* ============================================================
+       WHY US
+    ============================================================ */
+    #why-us { background: var(--c-hero-bg); color: var(--c-hero-text); position: relative; overflow: hidden; }
+    #why-us .orb-1 { opacity: 0.15; }
+    .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .why-list { display: flex; flex-direction: column; gap: 20px; }
+    .why-item {
+      display: flex; gap: 16px; padding: 20px;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07);
+      border-radius: var(--r); transition: var(--transition);
+    }
+    .why-item:hover {
+      background: rgba(34,197,94,0.08);
+      border-color: rgba(34,197,94,0.2);
+    }
+    .why-icon {
+      width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0;
+      background: rgba(34,197,94,0.12); display: flex; align-items: center;
+      justify-content: center; font-size: 1.1rem;
+    }
+    .why-text h4 {
+      font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;
+      color: rgba(232,245,233,0.9); margin-bottom: 4px;
+    }
+    .why-text p { font-size: 0.85rem; color: rgba(232,245,233,0.5); }
+    .why-visual {
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .why-big-num {
+      font-family: var(--font-display); font-weight: 800;
+      font-size: clamp(4rem, 8vw, 7rem);
+      letter-spacing: -0.04em; color: var(--c-accent);
+      line-height: 1; margin-bottom: 8px;
+    }
+    .why-big-label { color: rgba(232,245,233,0.6); font-size: 1.1rem; }
+    .why-chart-bars { display: flex; gap: 8px; align-items: flex-end; height: 120px; margin-top: 32px; }
+    .why-bar {
+      flex: 1; border-radius: 6px 6px 0 0; position: relative;
+      transition: height 1s ease;
+    }
+    .why-bar-label {
+      font-size: 0.7rem; color: rgba(232,245,233,0.4);
+      text-align: center; margin-top: 8px;
+    }
+
+    /* ============================================================
+       STATS SECTION
+    ============================================================ */
+    #stats { background: var(--c-bg-2); }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .stat-card {
+      padding: 40px 32px; border-radius: var(--r-lg);
+      background: var(--c-glass-bg); border: 1px solid var(--c-glass-bd);
+      backdrop-filter: blur(16px); text-align: center;
+      transition: var(--transition);
+    }
+    .stat-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+    .stat-icon { font-size: 2rem; margin-bottom: 16px; }
+    .stat-num {
+      font-family: var(--font-display); font-weight: 800;
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      letter-spacing: -0.03em; color: var(--c-green);
+      margin-bottom: 8px; display: block;
+    }
+    .stat-label { font-size: 0.85rem; color: var(--c-text-2); font-weight: 500; }
+
+    /* ============================================================
+       TESTIMONIALS / TRUST
+    ============================================================ */
+    #testimonials { background: var(--c-bg); }
+    .testimonial-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .testimonial-card {
+      padding: 32px; border-radius: var(--r-lg);
+      background: var(--c-glass-bg); border: 1px solid var(--c-glass-bd);
+      backdrop-filter: blur(16px); transition: var(--transition);
+    }
+    .testimonial-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .testimonial-stars { color: #F59E0B; margin-bottom: 16px; font-size: 0.9rem; }
+    .testimonial-quote {
+      font-size: 0.95rem; color: var(--c-text-2); line-height: 1.7;
+      margin-bottom: 24px; font-style: italic;
+    }
+    .testimonial-author { display: flex; align-items: center; gap: 12px; }
+    .testimonial-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--c-green-l), var(--c-green));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; font-weight: 700; color: #fff;
+      font-family: var(--font-display);
+    }
+    .testimonial-name { font-weight: 700; font-size: 0.9rem; font-family: var(--font-display); }
+    .testimonial-role { font-size: 0.8rem; color: var(--c-text-3); }
+
+    /* ============================================================
+       CUSTOMERS / LOGOS
+    ============================================================ */
+    #customers { background: var(--c-bg-2); padding: 64px 0; }
+    .customer-types { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .customer-chip {
+      display: flex; align-items: center; gap: 10px;
+      padding: 16px 20px; border-radius: var(--r);
+      background: var(--c-glass-bg); border: 1px solid var(--c-glass-bd);
+      backdrop-filter: blur(12px); transition: var(--transition);
+      font-weight: 500; font-size: 0.9rem;
+    }
+    .customer-chip:hover { border-color: var(--c-green); color: var(--c-green); transform: translateY(-2px); }
+    .customer-chip .icon { font-size: 1.3rem; }
+
+    /* ============================================================
+       TIMELINE
+    ============================================================ */
+    #timeline { background: var(--c-bg); }
+    .timeline { position: relative; max-width: 800px; margin: 0 auto; }
+    .timeline::before {
+      content: ''; position: absolute; left: 50%; top: 0; bottom: 0;
+      width: 2px; background: linear-gradient(to bottom, var(--c-green), transparent);
+      transform: translateX(-50%);
+    }
+    .timeline-item {
+      display: grid; grid-template-columns: 1fr auto 1fr; gap: 24px;
+      align-items: center; margin-bottom: 40px;
+    }
+    .timeline-content {
+      padding: 24px; border-radius: var(--r);
+      background: var(--c-glass-bg); border: 1px solid var(--c-glass-bd);
+      backdrop-filter: blur(12px);
+    }
+    .timeline-item:nth-child(even) .timeline-content-left { order: 3; }
+    .timeline-item:nth-child(even) .timeline-dot { order: 2; }
+    .timeline-item:nth-child(even) .timeline-content-right { order: 1; }
+    .timeline-dot {
+      width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--c-green), var(--c-green-d));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; box-shadow: 0 0 0 6px rgba(34,197,94,0.12);
+      z-index: 1;
+    }
+    .timeline-title {
+      font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+    .timeline-desc { font-size: 0.85rem; color: var(--c-text-2); }
+
+    /* ============================================================
+       FAQ
+    ============================================================ */
+    #faq { background: var(--c-bg-2); }
+    .faq-list { max-width: 760px; margin: 0 auto; }
+    .faq-item {
+      border: 1px solid var(--c-border);
+      border-radius: var(--r); background: var(--c-surface);
+      margin-bottom: 12px; overflow: hidden; transition: var(--transition);
+    }
+    .faq-item:hover { border-color: var(--c-green); }
+    .faq-question {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 24px; cursor: pointer;
+      font-family: var(--font-display); font-weight: 600; font-size: 0.95rem;
+    }
+    .faq-chevron {
+      font-size: 1.1rem; color: var(--c-green); transition: transform var(--transition);
+      flex-shrink: 0;
+    }
+    .faq-item.open .faq-chevron { transform: rotate(180deg); }
+    .faq-answer {
+      max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s;
+      padding: 0 24px; font-size: 0.9rem; color: var(--c-text-2); line-height: 1.7;
+    }
+    .faq-item.open .faq-answer { max-height: 200px; padding: 0 24px 20px; }
+
+    /* ============================================================
+       CONTACT SECTION
+    ============================================================ */
+    #contact { background: var(--c-bg); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 64px; align-items: start; }
+    .contact-info { display: flex; flex-direction: column; gap: 24px; }
+    .contact-card {
+      display: flex; align-items: flex-start; gap: 16px;
+      padding: 20px; border-radius: var(--r);
+      background: var(--c-glass-bg); border: 1px solid var(--c-glass-bd);
+      backdrop-filter: blur(12px); transition: var(--transition);
+    }
+    .contact-card:hover { border-color: var(--c-green); }
+    .contact-card-icon {
+      width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0;
+      background: rgba(34,197,94,0.1); display: flex; align-items: center;
+      justify-content: center; font-size: 1.2rem;
+    }
+    .contact-card-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 2px; font-family: var(--font-display); }
+    .contact-card-val { font-size: 0.875rem; color: var(--c-text-2); }
+    .contact-form { display: flex; flex-direction: column; gap: 16px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-label { font-size: 0.8rem; font-weight: 600; color: var(--c-text-2); }
+    .form-input {
+      padding: 12px 16px; border-radius: 10px;
+      border: 1.5px solid var(--c-border); background: var(--c-surface);
+      font-family: var(--font-body); font-size: 0.9rem; color: var(--c-text);
+      transition: var(--transition); outline: none;
+    }
+    .form-input:focus { border-color: var(--c-green); box-shadow: 0 0 0 3px rgba(34,197,94,0.1); }
+    .form-input::placeholder { color: var(--c-text-3); }
+    textarea.form-input { resize: vertical; min-height: 120px; }
+    .form-select {
+      padding: 12px 16px; border-radius: 10px;
+      border: 1.5px solid var(--c-border); background: var(--c-surface);
+      font-family: var(--font-body); font-size: 0.9rem; color: var(--c-text);
+      cursor: pointer; outline: none; transition: var(--transition);
+    }
+    .form-select:focus { border-color: var(--c-green); }
+
+    /* ============================================================
+       CTA BANNER
+    ============================================================ */
+    #cta-banner { background: var(--c-bg-2); padding: 80px 0; }
+    .cta-box {
+      background: linear-gradient(135deg, var(--c-green-d), #0D4F1E);
+      border-radius: var(--r-lg); padding: 64px; text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .cta-box::before {
+      content: ''; position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .cta-box h2 { color: #fff; margin-bottom: 16px; position: relative; z-index: 1; }
+    .cta-box p { color: rgba(255,255,255,0.7); max-width: 500px; margin: 0 auto 40px; position: relative; z-index: 1; }
+    .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; position: relative; z-index: 1; }
+    .btn-white {
+      background: #fff; color: var(--c-green-d);
+      font-family: var(--font-display); font-weight: 700;
+    }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,0.2); }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    #footer { background: var(--c-hero-bg); padding: 80px 0 32px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 64px; }
+    .footer-brand-desc { font-size: 0.875rem; color: rgba(232,245,233,0.45); margin: 16px 0 24px; max-width: 280px; line-height: 1.7; }
+    .footer-social { display: flex; gap: 12px; }
+    .social-btn {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; color: rgba(232,245,233,0.6); transition: var(--transition);
+    }
+    .social-btn:hover { background: var(--c-green); color: #fff; border-color: var(--c-green); }
+    .footer-col-title {
+      font-family: var(--font-display); font-weight: 700; font-size: 0.9rem;
+      color: rgba(232,245,233,0.8); margin-bottom: 20px;
+    }
+    .footer-links { display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a { font-size: 0.85rem; color: rgba(232,245,233,0.45); transition: color var(--transition); }
+    .footer-links a:hover { color: var(--c-green); }
+    .footer-divider { border: none; border-top: 1px solid rgba(255,255,255,0.06); margin-bottom: 32px; }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+    .footer-copy { font-size: 0.8rem; color: rgba(232,245,233,0.3); }
+    .footer-bottom-links { display: flex; gap: 24px; }
+    .footer-bottom-links a { font-size: 0.8rem; color: rgba(232,245,233,0.3); transition: color var(--transition); }
+    .footer-bottom-links a:hover { color: var(--c-green); }
+
+    /* ============================================================
+       WHATSAPP FLOAT
+    ============================================================ */
+    .whatsapp-float {
+      position: fixed; bottom: 28px; right: 28px; z-index: 999;
+      width: 56px; height: 56px; border-radius: 50%;
+      background: #25D366; box-shadow: 0 4px 20px rgba(37,211,102,0.5);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; color: #fff; transition: var(--transition);
+      animation: whatsappPop 1s ease 2s both;
+    }
+    @keyframes whatsappPop {
+      from { transform: scale(0); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .whatsapp-float:hover { transform: scale(1.12); box-shadow: 0 8px 32px rgba(37,211,102,0.6); }
+    .whatsapp-float::after {
+      content: ''; position: absolute; inset: -6px; border-radius: 50%;
+      border: 2px solid rgba(37,211,102,0.4); animation: waPing 2s ease infinite;
+    }
+    @keyframes waPing {
+      0% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(1.5); opacity: 0; }
+    }
+
+    /* ============================================================
+       SCROLL REVEAL
+    ============================================================ */
+    .reveal {
+      opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-left { opacity: 0; transform: translateX(-24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+    .reveal-right { opacity: 0; transform: translateX(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 1024px) {
+      .grid-4, .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .customer-types { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .process-steps { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+      .process-step:nth-child(4)::after { display: none; }
+    }
+    @media (max-width: 768px) {
+      .section { padding: 64px 0; }
+      .grid-2, .grid-3, .why-grid, .contact-grid, .problem-chain-wrap { grid-template-columns: 1fr; }
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .feature-grid { grid-template-columns: 1fr 1fr; }
+      .testimonial-grid { grid-template-columns: 1fr; }
+      .process-steps { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+      .process-step::after { display: none; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .hero-cta { flex-direction: column; }
+      .hero-cta .btn { text-align: center; justify-content: center; }
+      .hero-stats { gap: 24px; }
+      .timeline::before { left: 24px; }
+      .timeline-item { grid-template-columns: auto 1fr; }
+      .timeline-item:nth-child(even) .timeline-content-left { order: unset; }
+      .timeline-item:nth-child(even) .timeline-dot { order: unset; }
+      .timeline-item:nth-child(even) .timeline-content-right { order: unset; display: none; }
+      .timeline-content-right { display: none; }
+      .form-row { grid-template-columns: 1fr; }
+      .price-impact { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .vs-badge { display: none; }
+      .problem-chain-wrap { gap: 24px; }
+      .feature-tabs { flex-wrap: wrap; }
+      .cta-box { padding: 40px 24px; }
+    }
+    @media (max-width: 480px) {
+      .container { padding: 0 16px; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .customer-types { grid-template-columns: repeat(2, 1fr); }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .display-xl { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="loader-logo">🌿 HarvestLink</div>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+  </div>
+
+  <!-- WHATSAPP FLOAT -->
+  <a href="https://wa.me/916264846884" target="_blank" class="whatsapp-float" title="Chat on WhatsApp" aria-label="WhatsApp">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#hero" class="nav-logo">
+          <svg viewBox="0 0 28 28" fill="none"><path d="M14 2C7.373 2 2 7.373 2 14s5.373 12 12 12 12-5.373 12-12S20.627 2 14 2z" fill="rgba(34,197,94,0.15)"/><path d="M14 6c-1 3-4 4-6 7 2 1 5 1 7 3 2-2 5-2 7-3-2-3-5-4-6-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 16v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          HarvestLink
+        </a>
+        <ul class="nav-links">
+          <li><a href="#problem">Problem</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#stats">Impact</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="theme-toggle" id="themeToggle" title="Toggle theme" aria-label="Toggle dark mode">🌙</button>
+          <a href="#contact" class="btn btn-primary nav-cta" style="padding:10px 22px;font-size:0.85rem">Get Started</a>
+          <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#problem" onclick="closeMobile()">The Problem</a>
+    <a href="#how-it-works" onclick="closeMobile()">How It Works</a>
+    <a href="#features" onclick="closeMobile()">Features</a>
+    <a href="#stats" onclick="closeMobile()">Impact</a>
+    <a href="#faq" onclick="closeMobile()">FAQ</a>
+    <a href="#contact" onclick="closeMobile()">Contact</a>
+    <div style="display:flex;gap:12px;margin-top:8px;">
+      <a href="#" class="btn btn-primary" style="flex:1;justify-content:center">🌾 For Farmers</a>
+      <a href="#contact" class="btn btn-outline" style="flex:1;justify-content:center" onclick="closeMobile()">Bulk Order</a>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section id="hero">
+    <div class="hero-bg-orbs">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+    <div class="container">
+      <div class="grid-2 hero-grid">
+        <div>
+          <div class="hero-eyebrow reveal">
+            <span class="dot"></span>
+            <span>Now Operating in Bhopal, MP</span>
+          </div>
+          <h1 class="display-xl hero-title reveal" style="transition-delay:0.1s">
+            Fair Price for <span class="green">Farmers.</span><br/>
+            Fresh Price for<br/><span class="green">Businesses.</span>
+          </h1>
+          <p class="hero-subtitle reveal" style="transition-delay:0.2s">
+            We cut out the middlemen. Farmers earn more, businesses pay less. HarvestLink manages the entire supply chain — from field to delivery.
+          </p>
+          <div class="hero-cta reveal" style="transition-delay:0.3s">
+            <a href="#contact" class="btn btn-primary btn-lg">🌾 Become a Farmer Partner</a>
+            <a href="#contact" class="btn btn-ghost btn-lg">📦 Order in Bulk</a>
+            <a href="#how-it-works" class="btn btn-ghost btn-lg">▶ Watch How It Works</a>
+          </div>
+          <div class="hero-stats reveal" style="transition-delay:0.4s">
+            <div class="hero-stat-item">
+              <div class="hero-stat-num">500+</div>
+              <div class="hero-stat-lbl">Farmers onboarded</div>
+            </div>
+            <div class="hero-stat-item">
+              <div class="hero-stat-num">₹2Cr+</div>
+              <div class="hero-stat-lbl">Farmer earnings</div>
+            </div>
+            <div class="hero-stat-item">
+              <div class="hero-stat-num">40%</div>
+              <div class="hero-stat-lbl">Avg. cost savings for buyers</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal-right" style="transition-delay:0.2s">
+          <div class="hero-illustration">
+            <div class="hero-ill-card">
+              <div class="ill-card-header">
+                <div class="ill-avatar farmer">🌾</div>
+                <div>
+                  <div class="ill-name">Ramesh Kushwaha</div>
+                  <div class="ill-role">Tomato Farmer, Vidisha</div>
+                </div>
+                <div class="ill-badge" style="margin-left:auto">✓ Verified</div>
+              </div>
+              <div class="ill-price-row">
+                <div>
+                  <div class="ill-price-label">Earning per kg</div>
+                  <div class="ill-price green">₹18/kg</div>
+                </div>
+                <div style="text-align:right">
+                  <div class="ill-price-label">Old earning</div>
+                  <div class="ill-price red" style="font-size:1rem;text-decoration:line-through">₹5/kg</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ill-arrow">↕</div>
+
+            <div class="hero-ill-card" style="animation-delay:2s">
+              <div class="ill-card-header">
+                <div class="ill-avatar hl">🌿</div>
+                <div>
+                  <div class="ill-name">HarvestLink Hub</div>
+                  <div class="ill-role">Quality Check + Packaging</div>
+                </div>
+                <div class="ill-badge" style="margin-left:auto">🚀 In transit</div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
+                <span style="font-size:0.75rem;background:rgba(34,197,94,0.1);padding:4px 10px;border-radius:99px;color:var(--c-accent)">✓ Quality Passed</span>
+                <span style="font-size:0.75rem;background:rgba(34,197,94,0.1);padding:4px 10px;border-radius:99px;color:var(--c-accent)">📦 Packed</span>
+                <span style="font-size:0.75rem;background:rgba(34,197,94,0.1);padding:4px 10px;border-radius:99px;color:var(--c-accent)">🚗 Out for delivery</span>
+              </div>
+            </div>
+
+            <div class="ill-arrow">↕</div>
+
+            <div class="hero-ill-card" style="animation-delay:4s">
+              <div class="ill-card-header">
+                <div class="ill-avatar buyer">🏨</div>
+                <div>
+                  <div class="ill-name">The Grand Restaurant</div>
+                  <div class="ill-role">Bulk Buyer, Bhopal</div>
+                </div>
+                <div class="ill-badge" style="margin-left:auto">Daily Order</div>
+              </div>
+              <div class="ill-price-row">
+                <div>
+                  <div class="ill-price-label">Paying per kg</div>
+                  <div class="ill-price green">₹22/kg</div>
+                </div>
+                <div style="text-align:right">
+                  <div class="ill-price-label">Market price</div>
+                  <div class="ill-price red" style="font-size:1rem;text-decoration:line-through">₹40/kg</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PROBLEM SECTION
+  ============================================================ -->
+  <section id="problem" class="section">
+    <div class="container">
+      <div class="section-header centered">
+        <span class="label">The Problem</span>
+        <h2 class="display-lg reveal">Farmers earn ₹5. You pay ₹50.<br/>Who wins? The middlemen.</h2>
+        <p class="body-lg reveal" style="transition-delay:0.1s">The traditional supply chain is broken. Farmers struggle while customers overpay. 7 hands touch your vegetables before they reach you — each taking a cut.</p>
+      </div>
+
+      <div class="problem-chain-wrap reveal">
+        <!-- OLD CHAIN -->
+        <div class="chain-box">
+          <div class="chain-title problem-t">❌ Old Way — 6 Middlemen</div>
+          <div class="chain-node">
+            <span class="chain-node-icon">👨‍🌾</span>
+            <div>
+              <div class="chain-node-label">Farmer</div>
+              <div class="chain-node-sub">Earns ₹4–6/kg</div>
+            </div>
+          </div>
+          <div class="chain-arrow">↓</div>
+          <div class="chain-node">
+            <span class="chain-node-icon">🚜</span>
+            <div>
+              <div class="chain-node-label">Village Collector</div>
+              <div class="chain-node-sub">Takes 15% margin</div>
+            </div>
+          </div>
+          <div class="chain-arrow">↓</div>
+          <div class="chain-node">
+            <span class="chain-node-icon">🏪</span>
+            <div>
+              <div class="chain-node-label">Mandi Agent</div>
+              <div class="chain-node-sub">Commission + wastage</div>
+            </div>
+          </div>
+          <div class="chain-arrow">↓</div>
+          <div class="chain-node">
+            <span class="chain-node-icon">🏭</span>
+            <div>
+              <div class="chain-node-label">Wholesaler</div>
+              <div class="chain-node-sub">Markup 25–40%</div>
+            </div>
+          </div>
+          <div class="chain-arrow">↓</div>
+          <div class="chain-node">
+            <span class="chain-node-icon">🛒</span>
+            <div>
+              <div class="chain-node-label">Retailer / Subzi Wala</div>
+              <div class="chain-node-sub">Markup 30–50%</div>
+            </div>
+          </div>
+          <div class="chain-arrow">↓</div>
+          <div class="chain-node">
+            <span class="chain-node-icon">🏨</span>
+            <div>
+              <div class="chain-node-label">Restaurant / Hotel</div>
+              <div class="chain-node-sub">Pays ₹35–55/kg</div>
+            </div>
+          </div>
+          <div class="chain-price-end high">Customer pays ₹35–55/kg 😰</div>
+        </div>
+
+        <!-- VS -->
+        <div class="vs-badge">
+          <div class="vs-circle">VS</div>
+          <div class="vs-label" style="font-size:0.65rem;margin-top:4px">Compared<br/>to our way</div>
+        </div>
+
+        <!-- NEW CHAIN -->
+        <div class="chain-box">
+          <div class="chain-title solution-t">✅ HarvestLink Way — Direct</div>
+          <div class="chain-node" style="border-color:rgba(34,197,94,0.3)">
+            <span class="chain-node-icon">👨‍🌾</span>
+            <div>
+              <div class="chain-node-label">Farmer</div>
+              <div class="chain-node-sub" style="color:var(--c-green)">Earns ₹15–22/kg</div>
+            </div>
+          </div>
+          <div class="chain-arrow" style="color:var(--c-green)">↓</div>
+          <div class="chain-node" style="border-color:rgba(34,197,94,0.3);background:rgba(34,197,94,0.04)">
+            <span class="chain-node-icon">🌿</span>
+            <div>
+              <div class="chain-node-label">HarvestLink</div>
+              <div class="chain-node-sub" style="color:var(--c-green)">QC + Pack + Deliver</div>
+            </div>
+          </div>
+          <div class="chain-arrow" style="color:var(--c-green)">↓</div>
+          <div class="chain-node" style="border-color:rgba(34,197,94,0.3)">
+            <span class="chain-node-icon">🏨</span>
+            <div>
+              <div class="chain-node-label">Restaurant / Hotel / Hospital</div>
+              <div class="chain-node-sub" style="color:var(--c-green)">Pays ₹20–28/kg</div>
+            </div>
+          </div>
+          <div style="margin-top:24px;padding:16px;border-radius:12px;background:rgba(34,197,94,0.06);border:1px dashed rgba(34,197,94,0.3)">
+            <div style="font-size:0.8rem;color:var(--c-text-2);text-align:center;margin-bottom:8px">What HarvestLink does in between</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center">
+              <span style="font-size:0.72rem;background:rgba(34,197,94,0.1);padding:3px 10px;border-radius:99px;color:var(--c-green)">🔍 Quality Check</span>
+              <span style="font-size:0.72rem;background:rgba(34,197,94,0.1);padding:3px 10px;border-radius:99px;color:var(--c-green)">📦 Packaging</span>
+              <span style="font-size:0.72rem;background:rgba(34,197,94,0.1);padding:3px 10px;border-radius:99px;color:var(--c-green)">🚚 Delivery</span>
+              <span style="font-size:0.72rem;background:rgba(34,197,94,0.1);padding:3px 10px;border-radius:99px;color:var(--c-green)">💳 Payment</span>
+            </div>
+          </div>
+          <div class="chain-price-end low">Customer pays ₹20–28/kg 🎉</div>
+        </div>
+      </div>
+
+      <div class="price-impact reveal" style="transition-delay:0.2s">
+        <div class="price-impact-card">
+          <div class="price-impact-num red">84%</div>
+          <div style="font-size:0.85rem;color:var(--c-text-2)">Of retail price goes to middlemen</div>
+        </div>
+        <div class="price-impact-card">
+          <div class="price-impact-num green">3x</div>
+          <div style="font-size:0.85rem;color:var(--c-text-2)">Better income for farmers with us</div>
+        </div>
+        <div class="price-impact-card">
+          <div class="price-impact-num blue">40%</div>
+          <div style="font-size:0.85rem;color:var(--c-text-2)">Cheaper for bulk buyers</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       HOW IT WORKS
+  ============================================================ -->
+  <section id="how-it-works" class="section">
+    <div class="container">
+      <div class="section-header centered">
+        <span class="label">How It Works</span>
+        <h2 class="display-lg reveal">From field to plate<br/>in 7 simple steps</h2>
+        <p class="body-lg reveal" style="transition-delay:0.1s">We manage the entire supply chain so farmers can focus on farming and businesses can focus on serving customers.</p>
+      </div>
+
+      <div class="process-steps reveal" style="transition-delay:0.15s">
+        <div class="process-step">
+          <div class="step-icon">👨‍🌾</div>
+          <div class="step-num">01</div>
+          <div class="step-label">Farmer<br/>Registers</div>
+        </div>
+        <div class="process-step">
+          <div class="step-icon">📤</div>
+          <div class="step-num">02</div>
+          <div class="step-label">Uploads<br/>Crop Listing</div>
+        </div>
+        <div class="process-step">
+          <div class="step-icon">🚜</div>
+          <div class="step-num">03</div>
+          <div class="step-label">Pickup<br/>Scheduled</div>
+        </div>
+        <div class="process-step">
+          <div class="step-icon">🔍</div>
+          <div class="step-num">04</div>
+          <div class="step-label">Quality<br/>Check</div>
+        </div>
+        <div class="process-step">
+          <div class="step-icon">📦</div>
+          <div class="step-num">05</div>
+          <div class="step-label">Packaging<br/>& Branding</div>
+        </div>
+        <div class="process-step">
+          <div class="step-icon">🏭</div>
+          <div class="step-num">06</div>
+          <div class="step-label">Warehouse<br/>& Storage</div>
+        </div>
+        <div class="process-step">
+          <div class="step-icon">🚚</div>
+          <div class="step-num">07</div>
+          <div class="step-label">Delivery to<br/>Business</div>
+        </div>
+      </div>
+
+      <div style="margin-top:64px;padding:40px;border-radius:var(--r-lg);background:var(--c-glass-bg);border:1px solid var(--c-glass-bd);backdrop-filter:blur(16px);" class="reveal">
+        <div class="grid-2" style="gap:48px">
+          <div>
+            <h3 class="display-md" style="margin-bottom:16px">For Farmers — Upload & Relax</h3>
+            <p style="color:var(--c-text-2);margin-bottom:24px">Register once, then just upload your crop details. We handle everything from pickup to payment. No negotiation, no stress, just fair income directly in your bank account.</p>
+            <div style="display:flex;gap:12px;flex-wrap:wrap">
+              <a href="#contact" class="btn btn-primary">🌾 Register as Farmer</a>
+              <a href="#features" class="btn btn-outline">See Farmer Features</a>
+            </div>
+          </div>
+          <div>
+            <h3 class="display-md" style="margin-bottom:16px">For Businesses — Order & Receive</h3>
+            <p style="color:var(--c-text-2);margin-bottom:24px">Place bulk orders online. Get fresh, quality-checked vegetables delivered on schedule. Daily, weekly, or custom frequency — all with proper invoicing and consistent quality.</p>
+            <div style="display:flex;gap:12px;flex-wrap:wrap">
+              <a href="#contact" class="btn btn-primary">📦 Start Bulk Ordering</a>
+              <a href="#features" class="btn btn-outline">See Buyer Features</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FEATURES
+  ============================================================ -->
+  <section id="features" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="label">Platform Features</span>
+        <h2 class="display-lg reveal">Everything you need,<br/>built-in.</h2>
+        <p class="body-lg reveal" style="transition-delay:0.1s">Whether you're a farmer, a bulk buyer, or part of our operations team — every workflow is handled by HarvestLink.</p>
+      </div>
+
+      <div class="feature-tabs reveal">
+        <button class="feature-tab active" onclick="switchTab('farmers', this)">🌾 For Farmers</button>
+        <button class="feature-tab" onclick="switchTab('buyers', this)">🏨 For Buyers</button>
+        <button class="feature-tab" onclick="switchTab('ops', this)">⚙️ Operations</button>
+      </div>
+
+      <div class="feature-panel active" id="tab-farmers">
+        <div class="feature-grid">
+          <div class="feature-card reveal"><div class="feature-icon">📝</div><div class="feature-name">Easy Registration</div><div class="feature-desc">Register in under 5 minutes with basic details, land records, and your bank account. Verification within 24 hours.</div></div>
+          <div class="feature-card reveal" style="transition-delay:0.05s"><div class="feature-icon">📸</div><div class="feature-name">Upload Crop Listing</div><div class="feature-desc">Add crop name, upload photos, mention quantity available, expected harvest date, and your preferred price.</div></div>
+          <div class="feature-card reveal" style="transition-delay:0.1s"><div class="feature-icon">🗓️</div><div class="feature-name">Harvest Scheduling</div><div class="feature-desc">Mention your harvest timeline. We plan pickup accordingly — no waiting at the mandi, no uncertainty.</div></div>
+          <div class="feature-card reveal" style="transition-delay:0.15s"><div class="feature-icon">🚜</div><div class="feature-name">Free Pickup Service</div><div class="feature-desc">Our vehicles come to your farm. Zero transport cost for the farmer. Zero hassle of bringing produce to market.</div></div>
+          <div class="feature-card reveal" style="transition-delay:0.2s"><div class="feature-icon">💳</div><div class="feature-name">Direct Bank Payment</div><div class="feature-desc">Receive payment within 48 hours of pickup — directly to your bank account. No cash delays, no negotiation.</div></div>
+          <div class="feature-card reveal" style="transition-delay:0.25s"><div class="feature-icon">📊</div><div class="feature-name">Earnings Dashboard</div><div class="feature-desc">Track all your listings, pickup history, payments received, and upcoming schedules — all in one place.</div></div>
+        </div>
+      </div>
+
+      <div class="feature-panel" id="tab-buyers">
+        <div class="feature-grid">
+          <div class="feature-card reveal"><div class="feature-icon">🥦</div><div class="feature-name">Fresh & Verified Produce</div><div class="feature-desc">Every batch is quality-checked by our team before packaging. You get consistent quality, every delivery.</div></div>
+          <div class="feature-card reveal" style="transition-delay:0.05s"><div class="feature-icon">📦</div><div class="feature-name">Flexible Bulk Orders</div><div class="feature-desc">Order daily, weekly, or on a custom schedule. Minimum order quantities designed for restaurants and institutions.</div></div>
+          <div class="feature-card reveal" style="transition-delay:0.1s"><div class="feature-icon">🚚</div><div class="feature-name">Scheduled Delivery</div><div class="feature-desc">Morning deliveries before your kitchen opens. Reliable, on-time, every time — with live order tracking.</div></div>
+          <div class="feature-card reveal" style="transition-delay:0.15s"><div class="feature-icon">🧾</div><div class="feature-name">GST Invoicing</div><div class="feature-desc">Proper GST-compliant invoices for every order. Easy expense tracking and accounting integration.</div></div>
+          <div class="feature-card reveal" style="transition-delay:0.2s"><div class="feature-icon">🔁</div><div class="feature-name">Auto Repeat Orders</div><div class="feature-desc">Set up recurring orders and never run out of stock. Modify quantities anytime with 12-hour notice.</div></div>
+          <div class="feature-card reveal" style="transition-delay:0.25s"><div class="feature-icon">💬</div><div class="feature-name">Dedicated Account Manager</div><div class="feature-desc">Every business gets a dedicated point of contact for queries, adjustments, and special requirements.</div></div>
+        </div>
+      </div>
+
+      <div class="feature-panel" id="tab-ops">
+        <div class="feature-grid">
+          <div class="feature-card reveal"><div class="feature-icon">📊</div><div class="feature-name">Operations Dashboard</div><div class="feature-desc">Real-time overview of all active farmer listings, inventory levels, orders, and delivery status.</div></div>
+          <div class="feature-card reveal" style="transition-delay:0.05s"><div class="feature-icon">🏭</div><div class="feature-name">Warehouse Management</div><div class="feature-desc">Track inventory, batch numbers, quality logs, and storage conditions from a unified warehouse system.</div></div>
+          <div class="feature-card reveal" style="transition-delay:0.1s"><div class="feature-icon">🚚</div><div class="feature-name">Logistics Coordination</div><div class="feature-desc">Plan and optimize pickup routes and delivery schedules. Assign drivers and track fleets in real time.</div></div>
+          <div class="feature-card reveal" style="transition-delay:0.15s"><div class="feature-icon">👨‍🌾</div><div class="feature-name">Farmer CRM</div><div class="feature-desc">Manage farmer profiles, contracts, payment history, and performance metrics from one centralized system.</div></div>
+          <div class="feature-card reveal" style="transition-delay:0.2s"><div class="feature-icon">🏢</div><div class="feature-name">Buyer Management</div><div class="feature-desc">Track all buyer accounts, order frequencies, preferences, payment status, and communication logs.</div></div>
+          <div class="feature-card reveal" style="transition-delay:0.25s"><div class="feature-icon">📈</div><div class="feature-name">Analytics & Reports</div><div class="feature-desc">Crop demand forecasting, seasonal insights, margin analysis, and performance benchmarking.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       WHY US
+  ============================================================ -->
+  <section id="why-us" class="section">
+    <div class="hero-bg-orbs"><div class="orb orb-1"></div></div>
+    <div class="container" style="position:relative;z-index:1">
+      <div class="why-grid">
+        <div class="reveal-left">
+          <span class="label">Why HarvestLink</span>
+          <h2 class="display-lg" style="color:var(--c-hero-text);margin:16px 0 40px">The only supply chain that's fair to everyone.</h2>
+          <div class="why-list">
+            <div class="why-item">
+              <div class="why-icon">🚫</div>
+              <div class="why-text">
+                <h4>Zero Unnecessary Middlemen</h4>
+                <p>We eliminate every commission layer that doesn't add real value — and we're transparent about our own margin.</p>
+              </div>
+            </div>
+            <div class="why-item">
+              <div class="why-icon">💰</div>
+              <div class="why-text">
+                <h4>Farmers Earn 3x More</h4>
+                <p>On average, our farmer partners earn 3x more per kg than the traditional mandi system.</p>
+              </div>
+            </div>
+            <div class="why-item">
+              <div class="why-icon">✅</div>
+              <div class="why-text">
+                <h4>Guaranteed Quality</h4>
+                <p>Multi-stage quality checks ensure only the best produce reaches our buyers. No surprises, no excuses.</p>
+              </div>
+            </div>
+            <div class="why-item">
+              <div class="why-icon">⚡</div>
+              <div class="why-text">
+                <h4>Farm-fresh, Same-day</h4>
+                <p>Vegetables are picked and delivered within 24 hours — fresher than most supermarkets or mandis.</p>
+              </div>
+            </div>
+            <div class="why-item">
+              <div class="why-icon">📍</div>
+              <div class="why-text">
+                <h4>Full Traceability</h4>
+                <p>Buyers can see exactly which farm, which farmer, and which batch their vegetables came from.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="reveal-right">
+          <div class="why-visual">
+            <div>
+              <div class="why-big-num">₹18</div>
+              <div class="why-big-label" style="color:rgba(232,245,233,0.65)">Average farmer earning per kg<br/><span style="color:rgba(232,245,233,0.35);font-size:0.85rem">vs ₹5–6/kg in the old system</span></div>
+            </div>
+            <div style="padding:28px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:var(--r-lg)">
+              <div style="font-size:0.8rem;color:rgba(232,245,233,0.4);margin-bottom:16px">Price comparison per kg (Tomatoes)</div>
+              <div style="display:flex;flex-direction:column;gap:10px">
+                <div>
+                  <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:0.8rem;color:rgba(232,245,233,0.6)"><span>Farmer earns (old)</span><span style="color:#F87171">₹5</span></div>
+                  <div style="height:8px;background:rgba(255,255,255,0.06);border-radius:99px;overflow:hidden"><div style="width:10%;height:100%;background:#F87171;border-radius:99px"></div></div>
+                </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:0.8rem;color:rgba(232,245,233,0.6)"><span>Farmer earns (HarvestLink)</span><span style="color:var(--c-accent)">₹18</span></div>
+                  <div style="height:8px;background:rgba(255,255,255,0.06);border-radius:99px;overflow:hidden"><div style="width:36%;height:100%;background:var(--c-accent);border-radius:99px"></div></div>
+                </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:0.8rem;color:rgba(232,245,233,0.6)"><span>Buyer pays (old market)</span><span style="color:#F87171">₹48</span></div>
+                  <div style="height:8px;background:rgba(255,255,255,0.06);border-radius:99px;overflow:hidden"><div style="width:96%;height:100%;background:#F87171;border-radius:99px"></div></div>
+                </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:0.8rem;color:rgba(232,245,233,0.6)"><span>Buyer pays (HarvestLink)</span><span style="color:var(--c-accent)">₹24</span></div>
+                  <div style="height:8px;background:rgba(255,255,255,0.06);border-radius:99px;overflow:hidden"><div style="width:48%;height:100%;background:var(--c-accent);border-radius:99px"></div></div>
+                </div>
+              </div>
+              <div style="margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.06);font-size:0.75rem;color:rgba(232,245,233,0.35)">*Indicative figures. Actual prices vary by crop and season.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       STATS
+  ============================================================ -->
+  <section id="stats" class="section-sm">
+    <div class="container">
+      <div class="section-header centered">
+        <span class="label">Our Impact</span>
+        <h2 class="display-lg reveal">Numbers that speak<br/>for themselves.</h2>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card reveal">
+          <div class="stat-icon">👨‍🌾</div>
+          <span class="stat-num counter" data-target="500" data-suffix="+">0</span>
+          <div class="stat-label">Farmers Connected</div>
+        </div>
+        <div class="stat-card reveal" style="transition-delay:0.1s">
+          <div class="stat-icon">🥬</div>
+          <span class="stat-num counter" data-target="120" data-suffix="T+">0</span>
+          <div class="stat-label">Vegetables Delivered</div>
+        </div>
+        <div class="stat-card reveal" style="transition-delay:0.2s">
+          <div class="stat-icon">🏙️</div>
+          <span class="stat-num counter" data-target="8" data-suffix="+">0</span>
+          <div class="stat-label">Cities Covered</div>
+        </div>
+        <div class="stat-card reveal" style="transition-delay:0.3s">
+          <div class="stat-icon">🏨</div>
+          <span class="stat-num counter" data-target="80" data-suffix="+">0</span>
+          <div class="stat-label">Businesses Served</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CUSTOMERS
+  ============================================================ -->
+  <section id="customers" class="section-sm" style="background:var(--c-bg)">
+    <div class="container">
+      <div class="section-header centered">
+        <span class="label">Who We Serve</span>
+        <h2 class="display-md reveal">Fresh produce for every kind of business</h2>
+        <p class="reveal" style="transition-delay:0.1s;color:var(--c-text-2);max-width:500px;margin:0 auto">From a 20-seat restaurant to a 500-bed hospital — if you need fresh vegetables in bulk, HarvestLink is your partner.</p>
+      </div>
+      <div class="customer-types reveal" style="transition-delay:0.15s">
+        <div class="customer-chip"><span class="icon">🍽️</span>Restaurants</div>
+        <div class="customer-chip"><span class="icon">🏨</span>Hotels</div>
+        <div class="customer-chip"><span class="icon">🏥</span>Hospitals</div>
+        <div class="customer-chip"><span class="icon">🎓</span>Colleges</div>
+        <div class="customer-chip"><span class="icon">🏫</span>Schools</div>
+        <div class="customer-chip"><span class="icon">🏠</span>Hostels</div>
+        <div class="customer-chip"><span class="icon">🍱</span>Mess & Canteens</div>
+        <div class="customer-chip"><span class="icon">👩‍🍳</span>Caterers</div>
+        <div class="customer-chip"><span class="icon">🛒</span>Retail Stores</div>
+        <div class="customer-chip"><span class="icon">🏭</span>Corporate Cafeterias</div>
+        <div class="customer-chip"><span class="icon">✈️</span>Cloud Kitchens</div>
+        <div class="customer-chip"><span class="icon">🙏</span>Temple & Event Kitchens</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TESTIMONIALS
+  ============================================================ -->
+  <section id="testimonials" class="section" style="background:var(--c-bg-2)">
+    <div class="container">
+      <div class="section-header centered">
+        <span class="label">What People Say</span>
+        <h2 class="display-lg reveal">Trusted by farmers<br/>and businesses alike.</h2>
+      </div>
+      <div class="testimonial-grid">
+        <div class="testimonial-card reveal">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-quote">"Pehle ₹6 milte the tomato ka. Ab HarvestLink ki wajah se ₹17-20 milne lag gaye. Meri family ki zindagi badal gayi. Direct payment, koi jhanjhat nahi."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">R</div>
+            <div>
+              <div class="testimonial-name">Ramesh Patel</div>
+              <div class="testimonial-role">Tomato Farmer, Sehore District</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal" style="transition-delay:0.1s">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-quote">"We run 3 restaurant branches. HarvestLink delivers every morning before 7 AM — fresh, consistent quality. Our kitchen cost dropped by 38% since we switched. Highly recommend."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" style="background:linear-gradient(135deg,#60A5FA,#3B82F6)">V</div>
+            <div>
+              <div class="testimonial-name">Vikram Mehta</div>
+              <div class="testimonial-role">Owner, Spice Route Restaurants, Bhopal</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal" style="transition-delay:0.2s">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-quote">"Our hospital kitchen serves 800 patients daily. Finding reliable, consistent-quality vegetables was always a struggle. HarvestLink solved that completely — proper invoices, zero quality issues."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" style="background:linear-gradient(135deg,#F9A8D4,#EC4899)">P</div>
+            <div>
+              <div class="testimonial-name">Dr. Priya Sharma</div>
+              <div class="testimonial-role">Purchase Manager, City Hospital, Bhopal</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TIMELINE
+  ============================================================ -->
+  <section id="timeline" class="section">
+    <div class="container">
+      <div class="section-header centered">
+        <span class="label">The Journey</span>
+        <h2 class="display-lg reveal">From upload to delivery<br/>— every step covered.</h2>
+      </div>
+
+      <div class="timeline reveal">
+        <div class="timeline-item">
+          <div class="timeline-content timeline-content-left">
+            <div class="timeline-title">🌾 Farmer Lists the Crop</div>
+            <div class="timeline-desc">Farmer logs in, adds crop name, quantity, photos, harvest date, and expected price. Takes under 5 minutes.</div>
+          </div>
+          <div class="timeline-dot">1</div>
+          <div class="timeline-content timeline-content-right" style="background:transparent;border:none;box-shadow:none;padding:0">
+            <div style="font-size:0.8rem;color:var(--c-text-3);text-align:left">🕐 Day 0 — Anytime</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-content timeline-content-left" style="background:transparent;border:none;box-shadow:none;padding:0">
+            <div style="font-size:0.8rem;color:var(--c-text-3);text-align:right">🕐 Day 0 — Within hours</div>
+          </div>
+          <div class="timeline-dot">2</div>
+          <div class="timeline-content timeline-content-right">
+            <div class="timeline-title">✅ HarvestLink Confirms</div>
+            <div class="timeline-desc">Our team reviews the listing and confirms pickup schedule. Farmer gets notified instantly.</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-content timeline-content-left">
+            <div class="timeline-title">🚜 Pickup at Farm Gate</div>
+            <div class="timeline-desc">Our vehicle arrives at the farm on the scheduled date. No transportation cost for the farmer.</div>
+          </div>
+          <div class="timeline-dot">3</div>
+          <div class="timeline-content timeline-content-right" style="background:transparent;border:none;box-shadow:none;padding:0">
+            <div style="font-size:0.8rem;color:var(--c-text-3);text-align:left">🕐 Harvest Day</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-content timeline-content-left" style="background:transparent;border:none;box-shadow:none;padding:0">
+            <div style="font-size:0.8rem;color:var(--c-text-3);text-align:right">🕐 Same Day</div>
+          </div>
+          <div class="timeline-dot">4</div>
+          <div class="timeline-content timeline-content-right">
+            <div class="timeline-title">🔍 Quality Check</div>
+            <div class="timeline-desc">Every batch is graded and quality-checked at our facility. Rejected batches are separately handled to minimize waste.</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-content timeline-content-left">
+            <div class="timeline-title">📦 Pack & Brand</div>
+            <div class="timeline-desc">Produce is cleaned, sorted, and packed under HarvestLink branding — ready for buyer delivery.</div>
+          </div>
+          <div class="timeline-dot">5</div>
+          <div class="timeline-content timeline-content-right" style="background:transparent;border:none;box-shadow:none;padding:0">
+            <div style="font-size:0.8rem;color:var(--c-text-3);text-align:left">🕐 Same Day / Eve</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-content timeline-content-left" style="background:transparent;border:none;box-shadow:none;padding:0">
+            <div style="font-size:0.8rem;color:var(--c-text-3);text-align:right">🕐 Next Morning</div>
+          </div>
+          <div class="timeline-dot">6</div>
+          <div class="timeline-content timeline-content-right">
+            <div class="timeline-title">🚚 Delivered to Business</div>
+            <div class="timeline-desc">Orders are delivered to restaurants, hotels, hospitals before their kitchen operations begin. Farm-fresh, every time.</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-content timeline-content-left">
+            <div class="timeline-title">💳 Farmer Gets Paid</div>
+            <div class="timeline-desc">Payment is transferred directly to the farmer's bank account within 48 hours of pickup. No cash, no delays.</div>
+          </div>
+          <div class="timeline-dot">7</div>
+          <div class="timeline-content timeline-content-right" style="background:transparent;border:none;box-shadow:none;padding:0">
+            <div style="font-size:0.8rem;color:var(--c-text-3);text-align:left">🕐 Within 48hrs</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FAQ
+  ============================================================ -->
+  <section id="faq" class="section" style="background:var(--c-bg-2)">
+    <div class="container">
+      <div class="section-header centered">
+        <span class="label">FAQ</span>
+        <h2 class="display-lg reveal">Questions? We have answers.</h2>
+        <p class="reveal" style="color:var(--c-text-2);transition-delay:0.1s">Still wondering how this works? Here are the most common questions we get from farmers and business owners.</p>
+      </div>
+
+      <div class="faq-list reveal">
+        <div class="faq-item open">
+          <div class="faq-question" onclick="toggleFAQ(this)">
+            How does a farmer register on HarvestLink?
+            <span class="faq-chevron">▾</span>
+          </div>
+          <div class="faq-answer">Registration is simple. Fill in your name, location, contact number, and bank account details. Upload an Aadhaar or any valid ID. Our team will verify and approve your profile within 24 hours. After that, you can start uploading your crop listings immediately.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFAQ(this)">
+            How and when does the farmer get paid?
+            <span class="faq-chevron">▾</span>
+          </div>
+          <div class="faq-answer">Farmers receive direct bank transfer (UPI/NEFT) within 48 hours of produce being picked up from their farm. There are no commission deductions or delays. The payment amount is agreed upon before pickup and is non-negotiable after confirmation.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFAQ(this)">
+            Who handles transportation — farmer or HarvestLink?
+            <span class="faq-chevron">▾</span>
+          </div>
+          <div class="faq-answer">HarvestLink handles 100% of transportation — both from the farm to our facility, and from our facility to the business buyer. Farmers don't need to arrange any vehicle or bear any transport cost. Our team comes to the farm gate.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFAQ(this)">
+            How is quality checked and what if some produce fails?
+            <span class="faq-chevron">▾</span>
+          </div>
+          <div class="faq-answer">Every batch goes through a multi-point quality check at our facility — visual inspection, freshness assessment, weight verification, and grade sorting. Produce that doesn't meet our quality standards is separated and handled through alternative channels (local markets, food NGOs) to minimize farmer loss. Farmers are informed of the graded quantity transparently.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFAQ(this)">
+            Can restaurants and hotels order every day?
+            <span class="faq-chevron">▾</span>
+          </div>
+          <div class="faq-answer">Yes! Daily ordering is our most popular plan for restaurants. You can set up auto-recurring orders or place them manually each day via our app or WhatsApp. Orders placed before 8 PM are delivered the next morning before your kitchen operations start.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFAQ(this)">
+            What crops and vegetables does HarvestLink accept?
+            <span class="faq-chevron">▾</span>
+          </div>
+          <div class="faq-answer">We currently accept all common vegetables — tomatoes, onions, potatoes, green vegetables, gourds, leafy greens, and seasonal produce. We're expanding our catalogue regularly. If you grow something not on our current list, reach out — we'd love to add it.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFAQ(this)">
+            Do buyers know which farmer supplied their vegetables?
+            <span class="faq-chevron">▾</span>
+          </div>
+          <div class="faq-answer">Buyers receive general traceability info — the farm region and crop batch details. However, direct farmer-to-buyer contact is managed through HarvestLink to protect both parties and maintain quality standards. All produce is sold under the HarvestLink brand.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFAQ(this)">
+            Is there a minimum order quantity for bulk buyers?
+            <span class="faq-chevron">▾</span>
+          </div>
+          <div class="faq-answer">The minimum order is 10 kg per delivery per vegetable type. For new business partners, we offer a free trial delivery (up to 25 kg total) so you can experience our quality and service before committing to a plan.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CONTACT
+  ============================================================ -->
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="label">Contact Us</span>
+        <h2 class="display-lg reveal">Let's grow together.</h2>
+        <p class="body-lg reveal" style="transition-delay:0.1s;color:var(--c-text-2)">Whether you're a farmer looking for better income or a business looking for fresh, affordable vegetables — we'd love to hear from you.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="contact-card reveal">
+            <div class="contact-card-icon">📞</div>
+            <div>
+              <div class="contact-card-title">Call Us</div>
+              <div class="contact-card-val">+91 62648 46884</div>
+              <div class="contact-card-val" style="font-size:0.78rem;color:var(--c-text-3);margin-top:2px">Mon–Sat, 9 AM – 7 PM</div>
+            </div>
+          </div>
+          <div class="contact-card reveal" style="transition-delay:0.1s">
+            <div class="contact-card-icon">💬</div>
+            <div>
+              <div class="contact-card-title">WhatsApp</div>
+              <div class="contact-card-val">+91 62648 46884</div>
+              <div class="contact-card-val" style="font-size:0.78rem;color:var(--c-green);margin-top:4px">
+                <a href="https://wa.me/916264846884" target="_blank" style="color:inherit">→ Chat now on WhatsApp</a>
+              </div>
+            </div>
+          </div>
+          <div class="contact-card reveal" style="transition-delay:0.2s">
+            <div class="contact-card-icon">📧</div>
+            <div>
+              <div class="contact-card-title">Email</div>
+              <div class="contact-card-val">info@harvestlink.in</div>
+              <div class="contact-card-val" style="font-size:0.78rem;color:var(--c-text-3);margin-top:2px">We reply within 4 business hours</div>
+            </div>
+          </div>
+          <div class="contact-card reveal" style="transition-delay:0.3s">
+            <div class="contact-card-icon">📍</div>
+            <div>
+              <div class="contact-card-title">Location</div>
+              <div class="contact-card-val">Bhopal, Madhya Pradesh</div>
+              <div class="contact-card-val" style="font-size:0.78rem;color:var(--c-text-3);margin-top:2px">Currently serving MP. Expanding soon.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal-right">
+          <div style="padding:40px;background:var(--c-glass-bg);border:1px solid var(--c-glass-bd);border-radius:var(--r-lg);backdrop-filter:blur(16px)">
+            <h3 class="display-md" style="margin-bottom:8px">Send us a message</h3>
+            <p style="font-size:0.875rem;color:var(--c-text-2);margin-bottom:28px">Fill in the form and we'll get back to you within 24 hours.</p>
+            <div class="contact-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Your Name *</label>
+                  <input type="text" class="form-input" placeholder="Ramesh Kumar" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Phone Number *</label>
+                  <input type="tel" class="form-input" placeholder="+91 98765 43210" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email Address</label>
+                <input type="email" class="form-input" placeholder="you@email.com" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">I am a *</label>
+                <select class="form-select form-input">
+                  <option value="">Select your role</option>
+                  <option>Farmer — I want to sell crops</option>
+                  <option>Restaurant / Hotel Owner</option>
+                  <option>Hospital / Institution</option>
+                  <option>School / Hostel / Mess</option>
+                  <option>Caterer / Cloud Kitchen</option>
+                  <option>Retail Store</option>
+                  <option>Investor / Partner</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Message</label>
+                <textarea class="form-input" placeholder="Tell us about your requirement — what vegetables, how much quantity, and when you need delivery..."></textarea>
+              </div>
+              <button class="btn btn-primary" style="width:100%;justify-content:center;padding:16px" onclick="submitForm(this)">
+                🚀 Send Message
+              </button>
+              <p style="font-size:0.75rem;color:var(--c-text-3);text-align:center">Or reach us directly on <a href="https://wa.me/916264846884" style="color:var(--c-green)">WhatsApp</a> for instant response.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CTA BANNER
+  ============================================================ -->
+  <section id="cta-banner">
+    <div class="container">
+      <div class="cta-box reveal">
+        <h2 class="display-lg">Ready to cut out the middlemen?</h2>
+        <p>Join 500+ farmers already earning more. Join 80+ businesses already saving more. The revolution in agricultural supply chain starts with you.</p>
+        <div class="cta-buttons">
+          <a href="#contact" class="btn btn-white btn-lg">🌾 Join as Farmer</a>
+          <a href="#contact" class="btn btn-ghost btn-lg">📦 Start Bulk Orders</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="nav-logo" style="color:var(--c-accent)">
+            <svg viewBox="0 0 28 28" fill="none" width="28" height="28"><path d="M14 2C7.373 2 2 7.373 2 14s5.373 12 12 12 12-5.373 12-12S20.627 2 14 2z" fill="rgba(34,197,94,0.15)"/><path d="M14 6c-1 3-4 4-6 7 2 1 5 1 7 3 2-2 5-2 7-3-2-3-5-4-6-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 16v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            HarvestLink
+          </div>
+          <p class="footer-brand-desc">Eliminating unnecessary middlemen between farmers and bulk buyers. Fair price for farmers. Fresh price for businesses.</p>
+          <div style="font-size:0.8rem;color:rgba(232,245,233,0.35);margin-bottom:20px">📍 Bhopal, Madhya Pradesh, India</div>
+          <div class="footer-social">
+            <a href="#" class="social-btn" aria-label="Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="#" class="social-btn" aria-label="Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+            <a href="https://wa.me/916264846884" class="social-btn" aria-label="WhatsApp">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            </a>
+            <a href="mailto:info@harvestlink.in" class="social-btn" aria-label="Email">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M0 3v18h24V3H0zm21.518 2L12 13.715 2.482 5H21.518zM2 19V7.183l10 8.104 10-8.104V19H2z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Company</div>
+          <div class="footer-links">
+            <a href="#problem">Why HarvestLink</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="#features">Features</a>
+            <a href="#stats">Our Impact</a>
+            <a href="#contact">Contact Us</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-col-title">For Farmers</div>
+          <div class="footer-links">
+            <a href="#contact">Register as Farmer</a>
+            <a href="#features">Farmer Features</a>
+            <a href="#faq">How Payments Work</a>
+            <a href="#faq">Pickup Process</a>
+            <a href="#contact">Support</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-col-title">For Businesses</div>
+          <div class="footer-links">
+            <a href="#contact">Start Bulk Orders</a>
+            <a href="#features">Buyer Features</a>
+            <a href="#customers">Who We Serve</a>
+            <a href="#faq">FAQ</a>
+            <a href="#contact">Get a Quote</a>
+          </div>
+        </div>
+      </div>
+
+      <hr class="footer-divider" />
+
+      <div class="footer-bottom">
+        <div class="footer-copy">© 2024 HarvestLink. All rights reserved. Made with 🌿 in Bhopal, India.</div>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Refund Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       SCRIPTS
+  ============================================================ -->
+  <script>
+    // ---- Loader ----
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('loader').classList.add('hidden');
+      }, 1600);
+    });
+
+    // ---- Navbar scroll ----
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // ---- Mobile menu ----
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+    });
+    function closeMobile() { mobileMenu.classList.remove('open'); }
+
+    // ---- Dark mode ----
+    const themeToggle = document.getElementById('themeToggle');
+    let isDark = false;
+    themeToggle.addEventListener('click', () => {
+      isDark = !isDark;
+      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+      themeToggle.textContent = isDark ? '☀️' : '🌙';
+    });
+
+    // ---- Feature tabs ----
+    function switchTab(tabName, btn) {
+      document.querySelectorAll('.feature-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.feature-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + tabName).classList.add('active');
+    }
+
+    // ---- FAQ toggle ----
+    function toggleFAQ(el) {
+      const item = el.closest('.faq-item');
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    }
+
+    // ---- Scroll reveal ----
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+
+    // ---- Counter animation ----
+    function animateCounter(el) {
+      const target = parseInt(el.getAttribute('data-target'));
+      const suffix = el.getAttribute('data-suffix') || '';
+      const duration = 2000;
+      const step = target / (duration / 16);
+      let current = 0;
+      const timer = setInterval(() => {
+        current += step;
+        if (current >= target) {
+          el.textContent = target + suffix;
+          clearInterval(timer);
+        } else {
+          el.textContent = Math.floor(current) + suffix;
+        }
+      }, 16);
+    }
+
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          animateCounter(e.target);
+          counterObserver.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('.counter').forEach(el => counterObserver.observe(el));
+
+    // ---- Contact form ----
+    function submitForm(btn) {
+      btn.textContent = '✓ Message Sent! We\'ll be in touch.';
+      btn.style.background = 'linear-gradient(135deg, #16A34A, #15803D)';
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.textContent = '🚀 Send Message';
+        btn.style.background = '';
+        btn.disabled = false;
+      }, 4000);
+    }
+
+    // ---- Active nav link highlight ----
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => {
+        if (window.scrollY >= s.offsetTop - 100) current = s.id;
+      });
+      navLinks.forEach(a => {
+        a.style.color = '';
+        if (a.getAttribute('href') === '#' + current) {
+          a.style.color = 'var(--c-green)';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
